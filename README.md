@@ -70,4 +70,3 @@ Aplicación Laravel para gestionar el catálogo de una biblioteca de barrio. En 
 | Email | admin@biblioteca.test |
 | Contraseña | 1234 |
 
-Estas son las credenciales de una instalación de prueba con el `.env` del paso 4. La contraseña de la aplicación publicada en la EC2 es distinta y no se incluye en el repositorio.
