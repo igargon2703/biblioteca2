@@ -9,7 +9,9 @@ class CatalogoController extends Controller
     // Listado público
     public function index()
     {
-        $libros = Libro::with('autor')->orderBy('titulo')->get();
+        $libros = Libro::with(['autor' => fn ($q) => $q->withCount('libros')])
+            ->orderBy('titulo')
+            ->get();
 
         return view('catalogo.index', compact('libros'));
     }

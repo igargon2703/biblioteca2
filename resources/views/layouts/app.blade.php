@@ -35,6 +35,9 @@
                         <li class="nav-item">
                             <a class="nav-link" href="{{ route('index') }}">Inicio</a>
                         </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ route('catalogo.index') }}">Catálogo</a>
+                        </li>
 
                         @auth
                             @if (auth()->user()->role === 'admin')
@@ -61,6 +64,9 @@
                                 <a class="nav-link" href="{{ route('register') }}">Registrarse</a>
                             </li>
                         @else
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('home') }}">Mi perfil</a>
+                            </li>
                             <li class="nav-item">
                                 <span class="nav-link">{{ Auth::user()->name }}</span>
                             </li>

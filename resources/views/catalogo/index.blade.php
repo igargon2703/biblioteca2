@@ -27,7 +27,12 @@
                 @foreach ($libros as $libro)
                     <tr>
                         <td>{{ $libro->titulo }}</td>
-                        <td>{{ $libro->autor->apellidos }}, {{ $libro->autor->nombre }}</td>
+                        <td>
+                            {{ $libro->autor->apellidos }}, {{ $libro->autor->nombre }}
+                            <span class="badge bg-secondary">
+                                {{ $libro->autor->libros_count }} {{ $libro->autor->libros_count == 1 ? 'libro' : 'libros' }}
+                            </span>
+                        </td>
                         <td>{{ $libro->anio_publicacion }}</td>
                         <td class="text-end">
                             @auth
