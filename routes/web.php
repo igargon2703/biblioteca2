@@ -13,7 +13,7 @@ Route::get('/', [MainController::class, 'index'])->name('index');
 
 // Login y logout (sin registro, sin recuperar contraseña, sin verificación)
 Auth::routes([
-    'register' => false,
+    'register' => true,
     'reset'    => false,
     'verify'   => false,
     'confirm'  => false,

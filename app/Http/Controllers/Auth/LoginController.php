@@ -25,8 +25,11 @@ class LoginController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = '/admin';
 
+    protected function redirectTo()
+    {
+        return auth()->user()->role === 'admin' ? '/admin' : '/home';
+    }
     /**
      * Create a new controller instance.
      *
