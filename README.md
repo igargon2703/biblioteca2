@@ -1,9 +1,9 @@
-# Minibiblioteca (Fase 1)
+# Minibiblioteca (Fase 2)
 
-Aplicación Laravel para gestionar el catálogo de una biblioteca de barrio. En esta fase solo existe el usuario administrador, que inicia sesión y da de alta autores y libros.
+Aplicación Laravel para gestionar el catálogo de una biblioteca de barrio. Parte de la fase 1 (gestión de autores y libros por el administrador) y añade el registro de lectores, un catálogo público y una zona personal para editar el perfil.
 
-- **Repositorio:** https://github.com/igargon2703/biblioteca
-- **Aplicación en funcionamiento:** https://dwesnacho.hopto.org/laraveles/biblioteca/public
+- **Repositorio:** https://github.com/igargon2703/biblioteca2
+- **Aplicación en funcionamiento:** https://dwesnacho.hopto.org/laraveles/biblioteca2/public
 
 ## Requisitos
 - PHP 8.3 o superior y Composer
@@ -14,8 +14,8 @@ Aplicación Laravel para gestionar el catálogo de una biblioteca de barrio. En 
 
 1. Clonar el repositorio e instalar dependencias:
    ```bash
-   git clone https://github.com/igargon2703/biblioteca.git
-   cd biblioteca
+   git clone https://github.com/igargon2703/biblioteca2.git
+   cd biblioteca2
    composer install
    npm install
    npm run build
@@ -63,10 +63,30 @@ Aplicación Laravel para gestionar el catálogo de una biblioteca de barrio. En 
    sudo chmod -R 775 storage bootstrap/cache
    ```
 
-## Administrador de pruebas
+7. Crear el lector de pruebas: entrar en `/register` y registrarse con los datos de la tabla de abajo. Todo usuario registrado queda con el rol `lector`.
 
-| Campo | Valor |
-|---|---|
-| Email | admin@biblioteca.test |
-| Contraseña | 1234 |
+## Usuarios de prueba
 
+Contraseñas inventadas solo para esta práctica.
+
+| Tipo | Email | Contraseña |
+|---|---|---|
+| Administrador | admin@biblioteca.test | admin1234 |
+| Lector | lector@biblioteca.test | lector1234 |
+
+## Qué ve y hace cada tipo de usuario
+
+| Funcionalidad | Visitante | Lector | Administrador |
+|---|:---:|:---:|:---:|
+| Ver la portada | ✅ | ✅ | ✅ |
+| Ver el listado del catálogo | ✅ | ✅ | ✅ |
+| Registrarse | ✅ | — | — |
+| Ver el detalle de un libro | ❌ (invitación a iniciar sesión) | ✅ | ✅ |
+| Mi cuenta (nombre, correo y rol) | ❌ | ✅ | ✅ |
+| Editar perfil (nombre, correo y contraseña) | ❌ | ✅ | ✅ |
+| Panel de administración | ❌ | ❌ (403) | ✅ |
+| Dar de alta autores y libros | ❌ | ❌ (403) | ✅ |
+
+## Mejoras incluidas
+- Mensaje de bienvenida en Mi cuenta tras registrarse.
+- Contador de libros por autor en el catálogo.
