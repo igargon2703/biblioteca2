@@ -7,6 +7,7 @@ use App\Http\Controllers\LibroController;
 use App\Http\Controllers\MainController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CatalogoController;
 
 // Portada: cualquiera
 Route::get('/', [MainController::class, 'index'])->name('index');
@@ -29,3 +30,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('autor', AutorController::class)->only(['index', 'create', 'store']);
     Route::resource('libro', LibroController::class)->only(['index', 'create', 'store']);
 });
+// Catálogo
+Route::get('/catalogo', [CatalogoController::class, 'index'])->name('catalogo.index');
+Route::get('/catalogo/{libro}', [CatalogoController::class, 'show'])->name('catalogo.show')->middleware('auth');
