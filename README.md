@@ -71,7 +71,7 @@ Contraseñas inventadas solo para esta práctica.
 
 | Tipo | Email | Contraseña |
 |---|---|---|
-| Administrador | admin@biblioteca.test | admin1234 |
+| Administrador | admin@biblioteca.test | 1234 |
 | Lector | lector@biblioteca.test | lector1234 |
 
 ## Qué ve y hace cada tipo de usuario
